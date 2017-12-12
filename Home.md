@@ -124,15 +124,15 @@ Dictionary of word data imported from lexicon.py that is used for miscellaneous 
 
 ### token_match_dict
 
-Dictionary with tokens as keys and Biber tags as values. Any token that is a key will be assigned the biber tag that is its value if it does not already have a Biber tag. This is done in Text().lexical_match().
+Dictionary with tokens as keys and Biber tags as values. Any token that is a key will be assigned the biber tag that is its value if it does not already have a Biber tag. This is done in lexical_match().
 
 ### basic_features_dict
 
-Dictionary with CLAWS7 tags as keys and Biber tags as values. Any CLAWS7 tag that is a key here will be assigned the biber tag that is its value. This is done in Text().basic_features().
+Dictionary with CLAWS7 tags as keys and Biber tags as values. Any CLAWS7 tag that is a key here will be assigned the biber tag that is its value. This is done in basic_features().
 
 ### claws_replacements_dict
 
-Dictionary with CLAWS7 tags as keys and CLAWS7 tags as values. The CLAWS7 tag that is the key will be replaced by the CLAWS7 tag that is the value when Text().parse() calls its replace_in_claws() method. 
+Dictionary with CLAWS7 tags as keys and CLAWS7 tags as values. The CLAWS7 tag that is the key will be replaced by the CLAWS7 tag that is the value when parse() calls its replace_in_claws() method. 
 
 ## Methods
 
