@@ -6,7 +6,7 @@ _Text()_'s _parse()_ method adds a third item in every sentence's lists of token
 ```
 ['', '', '', '', '']
 ```
-parse() then iterates through every sentence in in the _self.sents_ and calls multiple tagging methods on each sentence. The tagging methods (currently _self.passives, self.phrasal_verbs, self.proper_nouns,_ and _self.basic_features_) add Biber tags into the Biber tag list. The list, _self.parsers_, determines which tagging methods are called.
+parse() then iterates through every sentence in _self.sents_ and calls multiple tagging methods on each sentence. The tagging methods  add Biber tags into the Biber tag list. The list, _self.parsers_, determines which tagging methods are called.
 
 # How to Contribute by Making a Tagger
 
@@ -60,15 +60,20 @@ And below is an example of the output of the example above after being passed as
 To test out your method on a text, you must add it to the _self.parsers_ list. This list is found in the first line of the __init__ method:
 ```
 def __init__(self, filepath, register='written', encoding='UTF-8', open_errors='ignore'):
-    self.parsers = [self.phrasal_verbs, self.passives, self.proper_nouns, self.your_tagging_method, self.basic_features]
-    ...
+    self.parsers = [self.replace_in_claws,
+                        self.phrasal_verbs,
+                        self.passives,
+                        self.proper_nouns,
+                        self.basic_features,
+                        self.modal_nec,
+                        self.lexical_match]
 ```
 
 After adding your method to _self.parsers_, you can instantiate a Text() class on a file and call _parse()_ like this:
 
 ```
 from text import Text
-t = Text(file_path_to_CLAWS_tagged_text)
+t = Text('/filepath/goes/here')
 biber_tagged_text = t.parse()
 ```
 
@@ -101,8 +106,6 @@ t.parse()
 
 ### Class variables
 
-The three variables below are defined outside of ___init__()_ in order to facilitate inheritance. Basically, they are the things that I think a user would want to change for every text in a corpus rather than things that should change depending on which text is used.
-
 ### sentence_delimiter	
 
 String used in _re.split_ to split sentences in CLAWS tagged texts.
@@ -113,7 +116,23 @@ Regular expression pattern used as first argument in _re.split_ to separate toke
 
 ### parser_config
 
-Dictionary that can be used by methods called in parse(). Stores the settings used when adding Biber Tags that we might want to adjust later or leave up to the user. Contains the _basic_features_ dictionary.
+Dictionary that can be used by methods called in parse(). Stores the settings used when adding Biber Tags that we might want to adjust later or leave up to the user.
+
+### lexicon_dict
+
+Dictionary of word data imported from lexicon.py that is used for miscellaneous purposes in tagging methods.
+
+### token_match_dict
+
+Dictionary with tokens as keys and Biber tags as values. Any token that is a key will be assigned the biber tag that is its value if it does not already have a Biber tag. This is done in Text().lexical_match().
+
+### basic_features_dict
+
+Dictionary with CLAWS7 tags as keys and Biber tags as values. Any CLAWS7 tag that is a key here will be assigned the biber tag that is its value. This is done in Text().basic_features().
+
+### claws_replacements_dict
+
+Dictionary with CLAWS7 tags as keys and CLAWS7 tags as values. The CLAWS7 tag that is the key will be replaced by the CLAWS7 tag that is the value when Text().parse() calls its replace_in_claws() method. 
 
 ## Methods
 
