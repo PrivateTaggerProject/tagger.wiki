@@ -81,12 +81,6 @@ Note that Biber Tags that have not yet been implemented result in a list of empt
 ['', '', '', '', '',]
 ```
 
-### phrasal_verbs()
-
-Appends tags to phrasal verbs. The gap allowed between verb and particle determined by _parser_config['phrasal_verb_range']_. 
-
-This method is meant to serve as an example and should be improved.
-
 ### sent_tails()
 
 Returns specified number of tokens after an index
@@ -113,10 +107,31 @@ _entity_: a string that determines the value of ind. Value must be "tags" or "wo
 >>> t.sent_tails(s, 3)
 (['no', 'AT'], ['spaces', 'NN2'], ['or', 'CC'], ['symbols', 'NN2'])
 ```
+### basic_features()
+
+Assigns a biber tag based on CLAWS tag. Matches are based on keys and values in self.basic_features_dict.
+
+### lexical_match()
+
+Uses token_match_dict to assign biber tags to tokens. 
+
+### be_aux_tag()
+Returns biber tag corresponding to the token of `to be` as an auxiliary verb. Can only be used if it is already known that a verb is an aux verb. Therefore, within Text, this method should only be called by the methods tagging for passive voice, perfect aspect, and progressive aspect.
+
+**Arguments**
+
+_word_: a string representing a token that is already known to be auxilliary `be`
 
 ### passives()
 
 Appends tags to main verbs in passive voice clauses. The gap allowed between auxiliary and main verb is determined by _parser_config['passive_range']_. Currently only catches agentless passives and by-passives. 
+
+This method is meant to serve as an example and should be improved.
+
+
+### phrasal_verbs()
+
+Appends tags to phrasal verbs. The gap allowed between verb and particle determined by _parser_config['phrasal_verb_range']_. 
 
 This method is meant to serve as an example and should be improved.
 
