@@ -8,6 +8,13 @@ _Text()_'s _parse()_ method adds a third item in every sentence's lists of token
 ```
 parse() then iterates through every sentence in _self.sents_ and calls multiple tagging methods on each sentence. The tagging methods  add Biber tags into the Biber tag list. The list, _self.parsers_, determines which tagging methods are called.
 
+_Corpus()_ is a class in corpus.py that makes every text in a corpus into a Text object. Corpus().convert() converts all CLAWS tagged texts in a directory (and its subdirectories) into a Biber tagged text. This can be done using the following:
+```
+from corpus import Corpus
+c = Corpus('/home/mike/corpora/Mini-CORE_tagd_H')
+c.convert('/home/mike/corpora/Mini-CORE_tagd_H_BTT')
+```
+
 # How to Contribute by Making a Tagger
 
 Biber tags are added in _text.py_ by the _Text()_ class. You can easily add new methods in this class to tag additional features.
