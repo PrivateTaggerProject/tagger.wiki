@@ -82,12 +82,10 @@ def __init__(self, filepath, register='written', encoding='UTF-8', open_errors='
                         self.lexical_match]
 ```
 
-After adding your method to _self.parsers_, you can instantiate a Text() class on a file and call _parse()_ like this:
+After adding your method to _self.parsers_, you can instantiate a Text() class on a file and call _parse()_, which will add a biber tag to every token-tag pair in the text:
 
 ```
 from text import Text
-t = Text('/filepath/goes/here')
+t = Text('/home/mike/corpora/Mini-CORE_tagd_H/1+HI+HT+HI-HI-HI-HI+HT-HT-HT-HT+NNNN+0151604.cls')
 biber_tagged_text = t.parse()
 ```
-
-And that's it!
