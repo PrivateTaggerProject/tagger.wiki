@@ -4,7 +4,7 @@ _Text()_ is a class in text.py that processes CLAWS tagged texts. When Text is i
 ```
 >>> from text import Text
 >>> t = Text('/home/mike/corpora/Mini-CORE_tagd_H/1+HI+HT+HI-HI-HI-HI+HT-HT-HT-HT+NNNN+0151604.cls')
->>>print(t.sents[5])
+>>> print(t.sents[5])
 (['If', 'CS'], ['you', 'PPY'], ['have', 'VH0'], ['any', 'DD'], ['credit', 'NN1'], ['cards', 'NN2'], ['that', 'CST'], ['are', 'VBR'], ['maxed', 'VVN'], ['out', 'RP'], [',', ','], ['cut', 'VV0'], ['them', 'PPHO2'], ['in', 'II'], ['half', 'DB'], ['.', '.'])
 ```
 _Text()_'s _parse()_ method adds a third item in every sentence's lists of token-tag pairs. This third item is a list of Biber tags; each of the five items in this list is an empty string when _parse()_ is first called:
