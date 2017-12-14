@@ -91,24 +91,3 @@ biber_tagged_text = t.parse()
 ```
 
 And that's it!
-
-# Basic Use
-
-### Loading a text file into the Text class
-
-```
-from text import Text
-t = Text(your_filepath)
-```
-
-### Accessing the sentences in a text
-
-```
-t.sents
-```
-
-### Converting CLAWS Tags to Biber Tags
-
-```
-t.parse()
-```
