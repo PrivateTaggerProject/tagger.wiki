@@ -89,3 +89,29 @@ from text import Text
 t = Text('/home/mike/corpora/Mini-CORE_tagd_H/1+HI+HT+HI-HI-HI-HI+HT-HT-HT-HT+NNNN+0151604.cls')
 biber_tagged_text = t.parse()
 ```
+
+# When shouldn't you make a tagger?
+
+With certain features, assigning a Biber tag is only a matter of matching a token, a tag, or a token-tag pair. The _basic_matcher()_ method can easily deal with these. If you are dealing with a feature that occurs only at the word level, especially if it is close-classed, then don't overlook the possibility of using this method.
+
+__basic_matcher()_ works by looking up keys in three dictionaries. For _basic_matcher()_ to tag a new tag, all you have to do is add an entry into one of the dictionaries below:
+
+1. _tag_match_ in _tag_match.py_, which has strings of CLAWS tags as keys and assigns a Biber tag based only on a CLAWS tag.
+2. _token_match_ in _token_match.py_, which has strings of CLAWS tags as keys and assigns a Biber tag based only on the token.
+3. _token_tag_match_ in _token_tag_match.py_, which has 2-item tuples consisting of a token string and a CLAWS tag string, and assigns a Biber tag based on the token and the CLAWS tag.
+ 
+While the keys of each dictionary represent different types of information, the values in all three are Biber tags represented as a tuple of tuples. Item [0] in each sub-tuple must be a string representing the value of a Biber tag field (e.g. "md"), and item[1] in each sub-tuple must be an integer representing the index of the Biber tag field where the previous value occurs. Below are some examples:
+
+md+pos+++
+
+`(('md', 0), ('pos', 1))`
+
+
+xnot++not++0
+
+`(('xnot', 0), ('not', 2), ('0', 4))`
+
+
+zz++++
+
+`(('zz', 0),)`
